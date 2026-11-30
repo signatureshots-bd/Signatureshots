@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signature Shots by Towhid — Global Wedding Post-Production & Photo Editing Studio</title>
+  <meta name="description" content="Dedicated wedding photo editing and post-production studio led by Towhid Antu. 15 years of Adobe Lightroom Classic mastery, human-led culling, and custom preset matching for studios worldwide." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            linen: '#F2ECE4',
+            alabaster: '#FFFFFF',
+            espresso: '#1E1C1A',
+            charcoal: '#4A453F',
+            muted: '#7A7267',
+            sage: '#5E6B5A',
+            sageLight: '#EBF0E9',
+            terracotta: '#A67C5B',
+            sand: '#E4DDD3'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E1C1A;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .hairline {
+      border-color: #E4DDD3;
+    }
+    .slider-container {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .slider-after-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #FFFFFF;
+      box-shadow: 0 0 12px rgba(30, 28, 26, 0.35);
+      pointer-events: none;
+    }
+    .slider-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: #FAF7F2;
+      border: 1.5px solid #1E1C1A;
+      color: #1E1C1A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      font-size: 11px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage selection:text-white">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex flex-col">
+        <span class="font-editorial text-2xl sm:text-3xl font-semibold tracking-tight text-espresso leading-none">
+          Signature Shots <span class="italic font-normal text-terracotta">by Towhid</span>
+        </span>
+        <span class="text-[10px] uppercase tracking-[0.24em] text-muted mt-1">
+          Global Wedding Post-Production Studio
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.18em] text-charcoal font-medium">
+        <a href="#portfolio" class="hover:text-sage transition">Before & After</a>
+        <a href="#workflow" class="hover:text-sage transition">Workflow & QC</a>
+        <a href="#rates" class="hover:text-sage transition">Rates & Terms</a>
+        <a href="#contact" class="hover:text-sage transition">Free Trial</a>
+      </nav>
+
+      <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 bg-espresso text-cream text-xs uppercase tracking-[0.18em] hover:bg-sage transition">
+        Free Test Edit
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 border-b hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-linen border hairline text-[11px] uppercase tracking-[0.2em] text-charcoal mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+            Led by Towhid Antu • 15 Years Lightroom Classic Mastery
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[64px] font-medium text-espresso leading-[1.06] tracking-tight">
+            Your Studio’s Signature Look, <span class="italic text-terracotta">Delivered with Human Precision.</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-charcoal leading-relaxed max-w-2xl font-light">
+            Dedicated wedding photo culling, colour grading, and catalog post-production for busy wedding photographers and studios all over the world. We calibrate directly to your presets, skin tones, and exposure curve—combining high-volume efficiency with 100% human quality control.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#portfolio" class="px-7 py-3.5 bg-espresso text-cream text-xs uppercase tracking-[0.2em] hover:bg-sage transition">
+              Explore 5 Client Styles
+            </a>
+            <a href="#contact" class="px-7 py-3.5 bg-alabaster border border-espresso text-espresso text-xs uppercase tracking-[0.2em] hover:bg-linen transition">
+              Request Free 40-Image Test
+            </a>
+          </div>
+
+          <div class="mt-12 pt-8 border-t hairline grid grid-cols-3 gap-6 max-w-xl">
+            <div>
+              <div class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso">15+ Yrs</div>
+              <div class="text-xs text-muted uppercase tracking-wider mt-1">Lightroom Classic</div>
+            </div>
+            <div>
+              <div class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso">10+ Yrs</div>
+              <div class="text-xs text-muted uppercase tracking-wider mt-1">Wedding Shooting</div>
+            </div>
+            <div>
+              <div class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso">100%</div>
+              <div class="text-xs text-muted uppercase tracking-wider mt-1">Human Cull & QC</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Preview -->
+        <div class="lg:col-span-5">
+          <div class="bg-alabaster p-4 sm:p-5 border hairline shadow-sm">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-muted pb-3 border-b hairline mb-3">
+              <span>Live Calibration Preview</span>
+              <span class="text-sage font-medium">Drag Slider ↔</span>
+            </div>
+            <div id="heroSlider" class="slider-container aspect-[4/3] bg-linen cursor-ew-resize">
+              <img src="assets/p1/01.jpg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'" alt="After Edit" class="w-full h-full object-cover object-right" />
+              <div id="heroAfterWrap" class="slider-after-wrap" style="clip-path: inset(0 50% 0 0);">
+                <img src="assets/p1/01.jpg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'" alt="Before Edit" class="w-full h-full object-cover object-left" />
+              </div>
+              <div id="heroHandle" class="slider-handle" style="left: 50%;">
+                <div class="slider-knob">↔</div>
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-espresso/80 text-cream text-[10px] uppercase tracking-widest">Before</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 bg-alabaster/90 text-espresso text-[10px] uppercase tracking-widest">After</span>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-xs text-muted">
+              <span>Style 01 • Timeless & True-to-Life</span>
+              <span>Smart Preview Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-Page Portfolio Gallery -->
+  <section id="portfolio" class="py-20 sm:py-28 border-b hairline bg-alabaster">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b hairline">
+        <div>
+          <span class="text-xs uppercase tracking-[0.24em] text-terracotta font-medium">Style Adaptation Showcase</span>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-espresso mt-2">
+            Before & After Galleries
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal mt-3 max-w-2xl font-light">
+            Browse real wedding comparisons across five distinct studio aesthetics. Click any frame to inspect full-screen detail or switch between Side-by-Side and Split-Slider views.
+          </p>
+        </div>
+
+        <!-- View Mode Toggle -->
+        <div class="inline-flex bg-linen p-1 border hairline self-start">
+          <button id="btnSideBySide" onclick="setViewMode('side')" class="px-4 py-2 text-xs uppercase tracking-wider bg-espresso text-cream transition">
+            Side-by-Side
+          </button>
+          <button id="btnSplitView" onclick="setViewMode('split')" class="px-4 py-2 text-xs uppercase tracking-wider text-charcoal hover:text-espresso transition">
+            Split Slider
+          </button>
+        </div>
+      </div>
+
+      <!-- Style Filter Tabs -->
+      <div class="flex flex-wrap gap-2.5 my-8" id="styleTabs">
+        <button onclick="selectStyle('all')" data-style="all" class="style-tab px-4 py-2.5 text-xs uppercase tracking-[0.15em] bg-espresso text-cream border border-espresso transition">
+          All Styles
+        </button>
+        <button onclick="selectStyle('p1')" data-style="p1" class="style-tab px-4 py-2.5 text-xs uppercase tracking-[0.15em] bg-cream text-charcoal border hairline hover:border-espresso transition">
+          Style 01 — Timeless & True-to-Life
+        </button>
+        <button onclick="selectStyle('p2')" data-style="p2" class="style-tab px-4 py-2.5 text-xs uppercase tracking-[0.15em] bg-cream text-charcoal border hairline hover:border-espresso transition">
+          Style 02 — Warm Editorial Film
+        </button>
+        <button onclick="selectStyle('p3')" data-style="p3" class="style-tab px-4 py-2.5 text-xs uppercase tracking-[0.15em] bg-cream text-charcoal border hairline hover:border-espresso transition">
+          Style 03 — Soft Airy & Pastel
+        </button>
+        <button onclick="selectStyle('p4')" data-style="p4" class="style-tab px-4 py-2.5 text-xs uppercase tracking-[0.15em] bg-cream text-charcoal border hairline hover:border-espresso transition">
+          Style 04 — Moody Earthy & Rich
+        </button>
+        <button onclick="selectStyle('p5')" data-style="p5" class="style-tab px-4 py-2.5 text-xs uppercase tracking-[0.15em] bg-cream text-charcoal border hairline hover:border-espresso transition">
+          Style 05 — Modern Clean & Crisp
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Load More -->
+      <div class="mt-12 text-center">
+        <button id="loadMoreBtn" onclick="loadMore()" class="px-8 py-3.5 bg-cream border border-espresso text-espresso text-xs uppercase tracking-[0.2em] hover:bg-espresso hover:text-cream transition">
+          Load More Comparisons
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow & Quality Control -->
+  <section id="workflow" class="py-20 sm:py-28 border-b hairline bg-cream">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs uppercase tracking-[0.24em] text-sage font-medium">Our Post-Production Standard</span>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-espresso mt-2">
+          Human-Led Culling, Precision Colour & Grid-View QC
+        </h2>
+        <p class="text-base text-charcoal mt-4 font-light leading-relaxed">
+          Photographers outsource to protect their time without sacrificing artistry. Every gallery passes through a disciplined 6-step Lightroom Classic pipeline so your files return delivery-ready—never "almost there."
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+        <div class="bg-alabaster p-7 border hairline">
+          <div class="text-xs font-semibold text-terracotta tracking-widest">01 / INTAKE</div>
+          <h3 class="font-editorial text-2xl font-semibold text-espresso mt-2">Smart Preview Catalogs</h3>
+          <p class="text-sm text-charcoal mt-2.5 leading-relaxed font-light">
+            Send lightweight Lightroom Smart Previews (.lrcat + .lrdata) along with your studio preset and 10–15 anchor images from the wedding.
+          </p>
+        </div>
+
+        <div class="bg-alabaster p-7 border hairline">
+          <div class="text-xs font-semibold text-terracotta tracking-widest">02 / HUMAN CULLING</div>
+          <h3 class="font-editorial text-2xl font-semibold text-espresso mt-2">Frame-by-Frame Selection</h3>
+          <p class="text-sm text-charcoal mt-2.5 leading-relaxed font-light">
+            A trained human editor reviews every frame for emotion, sharpness, closed eyes, and storytelling flow—never leaving key moments to guesswork.
+          </p>
+        </div>
+
+        <div class="bg-alabaster p-7 border hairline">
+          <div class="text-xs font-semibold text-terracotta tracking-widest">03 / CALIBRATION</div>
+          <h3 class="font-editorial text-2xl font-semibold text-espresso mt-2">Exact Style & Skin Tone Match</h3>
+          <p class="text-sm text-charcoal mt-2.5 leading-relaxed font-light">
+            We match your signature warmth, contrast curve, greens, and natural skin tones across harsh outdoor sun, indoor ceremonies, and reception flash.
+          </p>
+        </div>
+
+        <div class="bg-alabaster p-7 border hairline">
+          <div class="text-xs font-semibold text-terracotta tracking-widest">04 / MANUAL REFINEMENT</div>
+          <h3 class="font-editorial text-2xl font-semibold text-espresso mt-2">Exposure, WB & Horizon Crop</h3>
+          <p class="text-sm text-charcoal mt-2.5 leading-relaxed font-light">
+            Every selected image is individually checked in Adobe Lightroom Classic for balanced highlights, clean shadows, and straight architectural horizons.
+          </p>
+        </div>
+
+        <div class="bg-alabaster p-7 border hairline">
+          <div class="text-xs font-semibold text-terracotta tracking-widest">05 / FINAL QC PASS</div>
+          <h3 class="font-editorial text-2xl font-semibold text-espresso mt-2">Full Grid-View Inspection</h3>
+          <p class="text-sm text-charcoal mt-2.5 leading-relaxed font-light">
+            Before delivery, the entire gallery is inspected side-by-side in Lightroom Grid View against your anchor frames to guarantee seamless sequence flow.
+          </p>
+        </div>
+
+        <div class="bg-sageLight/60 p-7 border border-sage/30">
+          <div class="text-xs font-semibold text-sage tracking-widest">06 / BULK EFFICIENCY</div>
+          <h3 class="font-editorial text-2xl font-semibold text-espresso mt-2">Peak-Season Speed + Human QC</h3>
+          <p class="text-sm text-charcoal mt-2.5 leading-relaxed font-light">
+            For high-volume multi-wedding queues, we also utilize Aftershoot base-pass acceleration when requested—always followed by 100% manual Lightroom refinement.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rates & Interactive Quote Calculator -->
+  <section id="rates" class="py-20 sm:py-28 border-b hairline bg-alabaster">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b hairline">
+        <div>
+          <span class="text-xs uppercase tracking-[0.24em] text-terracotta font-medium">Transparent Studio Pricing</span>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-espresso mt-2">
+            Rate Schedule & Payment Terms
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal mt-3 max-w-2xl font-light">
+            Fixed per-gallery rates in USD based on raw catalog volume. Every job includes human culling, custom colour grading, full grid-view QC, and one complimentary revision round.
+          </p>
+        </div>
+        <div class="text-xs uppercase tracking-[0.16em] text-muted bg-cream px-4 py-3 border hairline">
+          Currency: <strong class="text-espresso">USD</strong> • Paid via <strong class="text-espresso">Wise / Payoneer</strong>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 mt-12">
+        <!-- Base Job Rates Table -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="bg-cream border hairline overflow-hidden">
+            <div class="px-6 py-4 bg-linen border-b hairline flex items-center justify-between">
+              <span class="text-xs uppercase tracking-[0.2em] font-semibold text-espresso">Base Wedding Job Rates</span>
+              <span class="text-xs text-muted">Cull + Colour Grade + QC</span>
+            </div>
+            <div class="divide-y hairline">
+              <div class="px-6 py-4 flex items-center justify-between">
+                <div>
+                  <div class="font-medium text-espresso">Up to 6,000 Raw Images</div>
+                  <div class="text-xs text-muted mt-0.5">Standard Turnaround: 4–5 Business Days</div>
+                </div>
+                <div class="font-editorial text-3xl font-semibold text-espresso">$70</div>
+              </div>
+              <div class="px-6 py-4 flex items-center justify-between">
+                <div>
+                  <div class="font-medium text-espresso">6,001 – 8,000 Raw Images</div>
+                  <div class="text-xs text-muted mt-0.5">Standard Turnaround: 4–5 Business Days</div>
+                </div>
+                <div class="font-editorial text-3xl font-semibold text-espresso">$85</div>
+              </div>
+              <div class="px-6 py-4 flex items-center justify-between">
+                <div>
+                  <div class="font-medium text-espresso">8,001 – 10,000 Raw Images</div>
+                  <div class="text-xs text-muted mt-0.5">Standard Turnaround: 5 Business Days</div>
+                </div>
+                <div class="font-editorial text-3xl font-semibold text-espresso">$105</div>
+              </div>
+              <div class="px-6 py-4 flex items-center justify-between">
+                <div>
+                  <div class="font-medium text-espresso">10,001 – 12,000 Raw Images</div>
+                  <div class="text-xs text-muted mt-0.5">Standard Turnaround: 5 Business Days</div>
+                </div>
+                <div class="font-editorial text-3xl font-semibold text-espresso">$120</div>
+              </div>
+              <div class="px-6 py-4 flex items-center justify-between bg-alabaster">
+                <div>
+                  <div class="font-medium text-espresso">12,000+ Raw Images / Multi-Day</div>
+                  <div class="text-xs text-muted mt-0.5">Turnaround Agreed Per Project</div>
+                </div>
+                <div class="font-editorial text-2xl italic font-medium text-terracotta">Custom Quote</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add-On Rates -->
+          <div class="bg-cream border hairline overflow-hidden">
+            <div class="px-6 py-4 bg-linen border-b hairline">
+              <span class="text-xs uppercase tracking-[0.2em] font-semibold text-espresso">Optional Add-On Services</span>
+            </div>
+            <div class="divide-y hairline text-sm">
+              <div class="px-6 py-3.5 flex items-center justify-between">
+                <span class="text-charcoal">Extra selects above 1,200 (per 250 images)</span>
+                <span class="font-semibold text-espresso">+$14</span>
+              </div>
+              <div class="px-6 py-3.5 flex items-center justify-between">
+                <span class="text-charcoal">B&W curated set (editor selects up to 50 hero images)</span>
+                <span class="font-semibold text-espresso">+$23</span>
+              </div>
+              <div class="px-6 py-3.5 flex items-center justify-between">
+                <span class="text-charcoal">B&W full conversion (all selects delivered in B&W)</span>
+                <span class="font-semibold text-espresso">+$46</span>
+              </div>
+              <div class="px-6 py-3.5 flex items-center justify-between">
+                <span class="text-charcoal">Skin & detail retouching (50 hero images)</span>
+                <span class="font-semibold text-espresso">+$29</span>
+              </div>
+              <div class="px-6 py-3.5 flex items-center justify-between">
+                <span class="text-charcoal">Skin & detail retouching (100 hero images)</span>
+                <span class="font-semibold text-espresso">+$46</span>
+              </div>
+              <div class="px-6 py-3.5 flex items-center justify-between">
+                <span class="text-charcoal">Rush / 48-hour priority turnaround</span>
+                <span class="italic text-terracotta font-medium">Custom per job</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Estimate & Free Trial Builder -->
+        <div id="contact" class="lg:col-span-5">
+          <div class="bg-cream p-7 sm:p-8 border hairline sticky top-24">
+            <span class="text-xs uppercase tracking-[0.2em] text-sage font-semibold">Estimate & Free Trial Builder</span>
+            <h3 class="font-editorial text-3xl font-medium text-espresso mt-1">
+              Start With a Free 40-Image Test
+            </h3>
+            <p class="text-xs text-muted mt-2 leading-relaxed">
+              Calculate an instant gallery estimate or send a sample Smart Preview catalog so we can calibrate to your studio’s exact look before you commit.
+            </p>
+
+            <div class="mt-6 space-y-4">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal font-medium mb-1.5">Studio / Photographer Name</label>
+                <input id="studioName" type="text" placeholder="e.g., Lumiere Wedding Studio" class="w-full px-3.5 py-2.5 bg-alabaster border hairline text-sm focus:outline-none focus:border-espresso" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal font-medium mb-1.5">Your Email or Instagram Handle</label>
+                <input id="clientHandle" type="text" placeholder="e.g., @yourstudio or hello@yourstudio.com" class="w-full px-3.5 py-2.5 bg-alabaster border hairline text-sm focus:outline-none focus:border-espresso" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal font-medium mb-1.5">Typical Gallery Size</label>
+                <select id="tierSelect" onchange="updateEstimate()" class="w-full px-3.5 py-2.5 bg-alabaster border hairline text-sm focus:outline-none focus:border-espresso">
+                  <option value="0" data-label="Free 30–50 Image Test Catalog">Free 30–50 Image Test Catalog ($0)</option>
+                  <option value="70" data-label="Up to 6,000 Raw Images ($70)">Up to 6,000 Raw Images — $70</option>
+                  <option value="85" data-label="6,001 – 8,000 Raw Images ($85)">6,001 – 8,000 Raw Images — $85</option>
+                  <option value="105" data-label="8,001 – 10,000 Raw Images ($105)">8,001 – 10,000 Raw Images — $105</option>
+                  <option value="120" data-label="10,001 – 12,000 Raw Images ($120)">10,001 – 12,000 Raw Images — $120</option>
+                </select>
+              </div>
+
+              <div class="pt-1 space-y-2">
+                <span class="block text-[11px] uppercase tracking-wider text-charcoal font-medium">Optional Add-Ons</span>
+                <label class="flex items-center gap-2.5 text-xs text-charcoal cursor-pointer">
+                  <input type="checkbox" class="addon-cb accent-sage" value="23" data-name="B&W Curated Set (+$23)" onchange="updateEstimate()" />
+                  B&W curated set — up to 50 hero images (+$23)
+                </label>
+                <label class="flex items-center gap-2.5 text-xs text-charcoal cursor-pointer">
+                  <input type="checkbox" class="addon-cb accent-sage" value="46" data-name="B&W Full Conversion (+$46)" onchange="updateEstimate()" />
+                  B&W full gallery conversion (+$46)
+                </label>
+                <label class="flex items-center gap-2.5 text-xs text-charcoal cursor-pointer">
+                  <input type="checkbox" class="addon-cb accent-sage" value="29" data-name="50 Hero Retouch (+$29)" onchange="updateEstimate()" />
+                  Skin & detail retouching — 50 images (+$29)
+                </label>
+              </div>
+
+              <div class="p-4 bg-linen border hairline flex items-center justify-between">
+                <span class="text-xs uppercase tracking-wider text-charcoal">Estimated Total</span>
+                <span id="estimateTotal" class="font-editorial text-3xl font-semibold text-espresso">$0 (Free Trial)</span>
+              </div>
+
+              <div class="grid grid-cols-1 gap-2.5 pt-2">
+                <button onclick="sendWhatsApp()" class="w-full py-3 bg-espresso text-cream text-xs uppercase tracking-[0.18em] hover:bg-sage transition">
+                  Send Brief via WhatsApp
+                </button>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button onclick="sendEmail()" class="py-2.5 bg-alabaster border border-espresso text-espresso text-[11px] uppercase tracking-[0.15em] hover:bg-linen transition">
+                    Send via Email
+                  </button>
+                  <button onclick="copyBrief()" id="copyBriefBtn" class="py-2.5 bg-alabaster border hairline text-charcoal text-[11px] uppercase tracking-[0.15em] hover:border-espresso transition">
+                    Copy for IG DM
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Contact Strip -->
+      <div class="mt-14 grid md:grid-cols-2 gap-6">
+        <div class="bg-cream p-6 border hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-muted">Official Studio Email</div>
+            <div class="font-editorial text-2xl font-semibold text-espresso mt-1">signatureshots.bd@gmail.com</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copyText('signatureshots.bd@gmail.com', this)" class="px-4 py-2 bg-alabaster border hairline text-xs uppercase tracking-wider hover:border-espresso transition">
+              Copy
+            </button>
+            <a href="mailto:signatureshots.bd@gmail.com?subject=Wedding%20Editing%20Inquiry%20%E2%80%94%20Signature%20Shots%20by%20Towhid" class="px-4 py-2 bg-espresso text-cream text-xs uppercase tracking-wider hover:bg-sage transition">
+              Email Us
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-cream p-6 border hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-muted">Direct WhatsApp Desk</div>
+            <div class="font-editorial text-2xl font-semibold text-espresso mt-1">+880 1671-466855</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copyText('+880 1671-466855', this)" class="px-4 py-2 bg-alabaster border hairline text-xs uppercase tracking-wider hover:border-espresso transition">
+              Copy
+            </button>
+            <a href="https://wa.me/8801671466855" target="_blank" rel="noopener" class="px-4 py-2 bg-sage text-white text-xs uppercase tracking-wider hover:bg-espresso transition">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-cream text-center">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="font-editorial text-2xl font-semibold text-espresso">
+        Signature Shots <span class="italic font-normal text-terracotta">by Towhid</span>
+      </div>
+      <p class="text-xs text-muted uppercase tracking-[0.2em] mt-2">
+        Lead Editor & Founder: Towhid Antu • Serving Wedding Studios Worldwide
+      </p>
+      <div class="mt-4 flex flex-wrap justify-center gap-6 text-xs text-charcoal">
+        <a href="mailto:signatureshots.bd@gmail.com" class="hover:text-sage transition">signatureshots.bd@gmail.com</a>
+        <span>•</span>
+        <a href="https://wa.me/8801671466855" target="_blank" rel="noopener" class="hover:text-sage transition">WhatsApp: +880 1671-466855</a>
+        <span>•</span>
+        <span>Secondary: +880 1894-528704</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-espresso/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
+    <div class="max-w-6xl w-full bg-alabaster border hairline overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 bg-cream border-b hairline flex items-center justify-between">
+        <div>
+          <span id="lbStyleLabel" class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Style 01</span>
+          <span id="lbTitle" class="text-xs text-muted ml-3">Comparison</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="navigateLightbox(-1)" class="px-3 py-1.5 bg-alabaster border hairline text-xs uppercase tracking-wider hover:border-espresso">← Prev</button>
+          <button onclick="navigateLightbox(1)" class="px-3 py-1.5 bg-alabaster border hairline text-xs uppercase tracking-wider hover:border-espresso">Next →</button>
+          <button onclick="closeLightbox()" class="px-3 py-1.5 bg-espresso text-cream text-xs uppercase tracking-wider hover:bg-sage">Close ✕</button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 bg-linen">
+        <div id="lbSlider" class="slider-container aspect-[16/9] max-h-[72vh] mx-auto bg-alabaster cursor-ew-resize">
+          <img id="lbAfterImg" src="" alt="After Edit" class="w-full h-full object-contain object-right" />
+          <div id="lbAfterWrap" class="slider-after-wrap" style="clip-path: inset(0 50% 0 0);">
+            <img id="lbBeforeImg" src="" alt="Before Edit" class="w-full h-full object-contain object-left" />
+          </div>
+          <div id="lbHandle" class="slider-handle" style="left: 50%;">
+            <div class="slider-knob">↔</div>
+          </div>
+          <span class="absolute top-3 left-3 px-3 py-1 bg-espresso/85 text-cream text-[11px] uppercase tracking-widest">Before (RAW)</span>
+          <span class="absolute top-3 right-3 px-3 py-1 bg-alabaster/95 text-espresso text-[11px] uppercase tracking-widest">After (Final Edit)</span>
+        </div>
+        <p class="text-center text-xs text-muted mt-3">Drag the center divider left or right to inspect colour grading & skin tone accuracy • Use ← / → arrow keys to browse</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stylesMeta = {
+      p1: { name: 'Style 01 — Timeless & True-to-Life', count: 39 },
+      p2: { name: 'Style 02 — Warm Editorial Film', count: 55 },
+      p3: { name: 'Style 03 — Soft Airy & Pastel', count: 32 },
+      p4: { name: 'Style 04 — Moody Earthy & Rich', count: 29 },
+      p5: { name: 'Style 05 — Modern Clean & Crisp', count: 42 }
+    };
+
+    const allItems = [];
+    Object.keys(stylesMeta).forEach(key => {
+      for (let i = 1; i <= stylesMeta[key].count; i++) {
+        const num = String(i).padStart(2, '0');
+        allItems.push({
+          style: key,
+          styleName: stylesMeta[key].name,
+          num,
+          src: `assets/${key}/${num}.jpg`
+        });
+      }
+    });
+
+    let currentStyle = 'all';
+    let viewMode = 'side';
+    let visibleLimit = 12;
+    let filteredItems = [...allItems];
+    let currentLightboxIndex = 0;
+
+    function initSlider(container, afterWrap, handle) {
+      let dragging = false;
+      const updatePos = (clientX) => {
+        const rect = container.getBoundingClientRect();
+        let pct = ((clientX - rect.left) / rect.width) * 100;
+        pct = Math.max(2, Math.min(98, pct));
+        afterWrap.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        handle.style.left = `${pct}%`;
+      };
+      container.addEventListener('mousedown', (e) => { dragging = true; updatePos(e.clientX); });
+      window.addEventListener('mouseup', () => dragging = false);
+      window.addEventListener('mousemove', (e) => { if (dragging) updatePos(e.clientX); });
+      container.addEventListener('touchstart', (e) => { dragging = true; updatePos(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend', () => dragging = false);
+      window.addEventListener('touchmove', (e) => { if (dragging) updatePos(e.touches[0].clientX); }, { passive: true });
+    }
+
+    initSlider(
+      document.getElementById('heroSlider'),
+      document.getElementById('heroAfterWrap'),
+      document.getElementById('heroHandle')
+    );
+
+    initSlider(
+      document.getElementById('lbSlider'),
+      document.getElementById('lbAfterWrap'),
+      document.getElementById('lbHandle')
+    );
+
+    function selectStyle(styleKey) {
+      currentStyle = styleKey;
+      visibleLimit = 12;
+      filteredItems = styleKey === 'all' ? [...allItems] : allItems.filter(item => item.style === styleKey);
+
+      document.querySelectorAll('.style-tab').forEach(btn => {
+        if (btn.dataset.style === styleKey) {
+          btn.className = 'style-tab px-4 py-2.5 text-xs uppercase tracking-[0.15em] bg-espresso text-cream border border-espresso transition';
+        } else {
+          btn.className = 'style-tab px-4 py-2.5 text-xs uppercase tracking-[0.15em] bg-cream text-charcoal border hairline hover:border-espresso transition';
+        }
+      });
+
+      renderGallery();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const btnSide = document.getElementById('btnSideBySide');
+      const btnSplit = document.getElementById('btnSplitView');
+      if (mode === 'side') {
+        btnSide.className = 'px-4 py-2 text-xs uppercase tracking-wider bg-espresso text-cream transition';
+        btnSplit.className = 'px-4 py-2 text-xs uppercase tracking-wider text-charcoal hover:text-espresso transition';
+      } else {
+        btnSplit.className = 'px-4 py-2 text-xs uppercase tracking-wider bg-espresso text-cream transition';
+        btnSide.className = 'px-4 py-2 text-xs uppercase tracking-wider text-charcoal hover:text-espresso transition';
+      }
+      renderGallery();
+    }
+
+    function loadMore() {
+      visibleLimit += 12;
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const itemsToShow = filteredItems.slice(0, visibleLimit);
+      grid.innerHTML = '';
+
+      itemsToShow.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-cream border hairline overflow-hidden group transition hover:border-espresso';
+
+        if (viewMode === 'side') {
+          card.innerHTML = `
+            <div onclick="openLightbox(${idx})" class="cursor-pointer relative aspect-[16/9] bg-linen overflow-hidden">
+              <img src="${item.src}" loading="lazy" alt="${item.styleName} ${item.num}" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
+              <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 bg-espresso/80 text-cream text-[10px] uppercase tracking-widest">Before</span>
+              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-alabaster/90 text-espresso text-[10px] uppercase tracking-widest">After</span>
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between text-xs">
+              <span class="text-charcoal font-medium">${item.styleName}</span>
+              <button onclick="openLightbox(${idx})" class="text-terracotta uppercase tracking-wider text-[11px] hover:underline">Inspect ↗</button>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="slider-container aspect-[4/3] bg-linen cursor-ew-resize" id="cardSlider-${idx}">
+              <img src="${item.src}" loading="lazy" alt="After" class="w-full h-full object-cover object-right" />
+              <div class="slider-after-wrap" id="cardWrap-${idx}" style="clip-path: inset(0 50% 0 0);">
+                <img src="${item.src}" loading="lazy" alt="Before" class="w-full h-full object-cover object-left" />
+              </div>
+              <div class="slider-handle" id="cardHandle-${idx}" style="left: 50%;">
+                <div class="slider-knob">↔</div>
+              </div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-espresso/80 text-cream text-[10px] uppercase tracking-widest">Before</span>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-alabaster/90 text-espresso text-[10px] uppercase tracking-widest">After</span>
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between text-xs">
+              <span class="text-charcoal font-medium">${item.styleName}</span>
+              <button onclick="openLightbox(${idx})" class="text-terracotta uppercase tracking-wider text-[11px] hover:underline">Full Screen</button>
+            </div>
+          `;
+        }
+
+        grid.appendChild(card);
+
+        if (viewMode === 'split') {
+          initSlider(
+            document.getElementById(`cardSlider-${idx}`),
+            document.getElementById(`cardWrap-${idx}`),
+            document.getElementById(`cardHandle-${idx}`)
+          );
+        }
+      });
+
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      if (visibleLimit >= filteredItems.length) {
+        loadMoreBtn.classList.add('hidden');
+      } else {
+        loadMoreBtn.classList.remove('hidden');
+      }
+    }
+
+    function openLightbox(idx) {
+      currentLightboxIndex = idx;
+      updateLightboxContent();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function navigateLightbox(dir) {
+      currentLightboxIndex = (currentLightboxIndex + dir + filteredItems.length) % filteredItems.length;
+      updateLightboxContent();
+    }
+
+    function updateLightboxContent() {
+      const item = filteredItems[currentLightboxIndex];
+      document.getElementById('lbStyleLabel').textContent = item.styleName;
+      document.getElementById('lbTitle').textContent = `Set #${item.num}`;
+      document.getElementById('lbBeforeImg').src = item.src;
+      document.getElementById('lbAfterImg').src = item.src;
+      document.getElementById('lbAfterWrap').style.clipPath = 'inset(0 50% 0 0)';
+      document.getElementById('lbHandle').style.left = '50%';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('lightboxModal').classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    });
+
+    function updateEstimate() {
+      const select = document.getElementById('tierSelect');
+      let total = parseInt(select.value, 10) || 0;
+      document.querySelectorAll('.addon-cb:checked').forEach(cb => {
+        total += parseInt(cb.value, 10) || 0;
+      });
+      document.getElementById('estimateTotal').textContent = total === 0 ? '$0 (Free Trial)' : `$${total} USD`;
+    }
+
+    function buildBriefText() {
+      const studio = document.getElementById('studioName').value.trim() || 'Our Wedding Studio';
+      const handle = document.getElementById('clientHandle').value.trim() || 'Not specified';
+      const select = document.getElementById('tierSelect');
+      const tierLabel = select.options[select.selectedIndex].dataset.label;
+      const addons = Array.from(document.querySelectorAll('.addon-cb:checked')).map(cb => cb.dataset.name);
+      const total = document.getElementById('estimateTotal').textContent;
+
+      return `Hi Signature Shots by Towhid,\n\nStudio / Photographer: ${studio}\nContact / IG: ${handle}\nSelected Package: ${tierLabel}\nAdd-Ons: ${addons.length ? addons.join(', ') : 'None'}\nEstimated Total: ${total}\n\nWe would love to connect regarding wedding post-production / a free test Smart Preview catalog.`;
+    }
+
+    function sendWhatsApp() {
+      const msg = encodeURIComponent(buildBriefText());
+      window.open(`https://wa.me/8801671466855?text=${msg}`, '_blank');
+    }
+
+    function sendEmail() {
+      const subject = encodeURIComponent('Wedding Editing Inquiry — Signature Shots by Towhid');
+      const body = encodeURIComponent(buildBriefText());
+      window.location.href = `mailto:signatureshots.bd@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function copyBrief() {
+      navigator.clipboard.writeText(buildBriefText());
+      const btn = document.getElementById('copyBriefBtn');
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => btn.textContent = orig, 2000);
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => btn.textContent = orig, 2000);
+    }
+
+    renderGallery();
+  </script>
+</body>
+</html>
