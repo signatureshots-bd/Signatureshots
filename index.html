@@ -821,34 +821,59 @@
           const pctx = probe.getContext("2d", { willReadFrequently: true });
           pctx.drawImage(img, 0, 0);
 
-          // Check corner pixel color of left half to detect exact Lightroom matte grey
-          const bg = pctx.getImageData(4, Math.floor(h * 0.5), 1, 1).data;
-          const isMatte = Math.abs(bg[0] - bg[1]) <= 4 && Math.abs(bg[1] - bg[2]) <= 4 && bg[0] > 70 && bg[0] < 180;
+          // Sample exact matte background RGB at left edge (x=6, y=55% of height — safely below top-left EXIF text)
+          const ref = pctx.getImageData(6, Math.floor(h * 0.55), 1, 1).data;
+          const isMatte = Math.abs(ref[0] - ref[1]) <= 4 && Math.abs(ref[1] - ref[2]) <= 4 && ref[0] > 70 && ref[0] < 180;
 
-          let minX = 0, cropW = halfW - 2, rightMinX = halfW + 2, isPortrait = false;
+          const scanHalf = (startX, endX) => {
+            if (!isMatte) return { x: startX, w: endX - startX };
+            const yBandTop = Math.floor(h * 0.45);
+            const yBandH = Math.floor(h * 0.35);
+            const segW = endX - startX;
+            const band = pctx.getImageData(startX, yBandTop, segW, yBandH).data;
 
-          if (isMatte) {
-            // Portrait photo centered inside each half (exact 2:3 ratio inside halfW)
-            isPortrait = true;
-            cropW = Math.round(h * (2 / 3));
-            const pad = Math.max(0, Math.floor((halfW - cropW) / 2));
-            minX = pad;
-            rightMinX = halfW + pad;
-          }
+            const isBgCol = (col) => {
+              let match = 0, samples = 0;
+              for (let row = 0; row < yBandH; row += 2) {
+                const idx = (row * segW + col) * 4;
+                const dr = Math.abs(band[idx] - ref[0]);
+                const dg = Math.abs(band[idx + 1] - ref[1]);
+                const db = Math.abs(band[idx + 2] - ref[2]);
+                samples++;
+                if (dr <= 5 && dg <= 5 && db <= 5) match++;
+              }
+              return (match / samples) > 0.90;
+            };
+
+            let lx = 2;
+            while (lx < segW * 0.45 && isBgCol(lx)) lx++;
+            let rx = segW - 3;
+            while (rx > segW * 0.55 && isBgCol(rx)) rx--;
+
+            // Add 2px inward safety trim so zero grey edge remains
+            const cleanL = startX + lx + 2;
+            const cleanR = startX + rx - 2;
+            return { x: cleanL, w: Math.max(40, cleanR - cleanL) };
+          };
+
+          const leftCrop = scanHalf(0, halfW - 3);
+          const rightCrop = scanHalf(halfW + 3, w);
+          const finalW = Math.min(leftCrop.w, rightCrop.w);
+          const isPortrait = isMatte && (finalW < h * 0.85);
 
           const makeHalf = (sx) => {
             const c = document.createElement("canvas");
-            c.width = cropW; c.height = h;
-            c.getContext("2d").drawImage(img, sx, 0, cropW, h, 0, 0, cropW, h);
-            return c.toDataURL("image/jpeg", 0.92);
+            c.width = finalW; c.height = h;
+            c.getContext("2d").drawImage(img, sx, 0, finalW, h, 0, 0, finalW, h);
+            return c.toDataURL("image/jpeg", 0.93);
           };
 
-          resolve({ before: makeHalf(minX), after: makeHalf(rightMinX), isPortrait });
+          resolve({ before: makeHalf(leftCrop.x), after: makeHalf(rightCrop.x), isPortrait, ratio: finalW / h });
         } catch (e) {
-          resolve({ before: src, after: src, isPortrait: false });
+          resolve({ before: src, after: src, isPortrait: false, ratio: 1.5 });
         }
       };
-      img.onerror = () => resolve({ before: src, after: src, isPortrait: false });
+      img.onerror = () => resolve({ before: src, after: src, isPortrait: false, ratio: 1.5 });
       img.src = src;
     });
     splitCache.set(src, p);
@@ -863,11 +888,10 @@
       if (beforeImgEl.dataset.reqToken !== reqToken) return;
       beforeImgEl.src = res.before;
       afterImgEl.src = res.after;
-      // Adjust Lightbox stage container aspect ratio cleanly for Portrait vs Landscape
       const lbStage = document.getElementById("lbStage") || beforeImgEl.closest(".slider-container");
       if (lbStage && lbStage.id) {
-        lbStage.style.maxWidth = res.isPortrait ? "520px" : "100%";
-        lbStage.style.aspectRatio = res.isPortrait ? "2 / 3" : "16 / 10";
+        lbStage.style.maxWidth = res.isPortrait ? "480px" : "100%";
+        lbStage.style.aspectRatio = res.isPortrait ? `${res.ratio}` : "16 / 10";
         lbStage.style.margin = "0 auto";
       }
     });
