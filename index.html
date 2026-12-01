@@ -698,6 +698,10 @@
         }
 
         grid.appendChild(card);
+    const imgs = card.querySelectorAll("img");
+    if (imgs.length >= 2 && window.applySplitToPair) {
+      window.applySplitToPair(item.src, imgs[1], imgs[0]);
+    }
 
         if (viewMode === 'split') {
           initSlider(
@@ -737,8 +741,8 @@
       const item = filteredItems[currentLightboxIndex];
       document.getElementById('lbStyleLabel').textContent = item.styleName;
       document.getElementById('lbTitle').textContent = `Set #${item.num}`;
-      document.getElementById('lbBeforeImg').src = item.src;
-      document.getElementById('lbAfterImg').src = item.src;
+      const lbB = document.getElementById('lbBeforeImg'); const lbA = document.getElementById('lbAfterImg'); lbB.src = ''; lbA.src = ''; if (window.applySplitToPair) window.applySplitToPair(item.src, lbB, lbA);
+      
       document.getElementById('lbAfterWrap').style.clipPath = 'inset(0 50% 0 0)';
       document.getElementById('lbHandle').style.left = '50%';
     }
@@ -859,25 +863,15 @@
     return p;
   }
 
-  function processImages() {
-    document.querySelectorAll("img").forEach((img) => {
-      const currentSrc = img.getAttribute("src");
-      if (!currentSrc || !currentSrc.includes("assets/p") || currentSrc.startsWith("data:")) return;
-      const isBefore = (img.alt || "").toLowerCase().includes("before");
-      splitLightroomImage(currentSrc).then((res) => {
-        const target = isBefore ? res.before : res.after;
-        if (img.getAttribute("src") === currentSrc) {
-          img.src = target;
-        }
-      });
+  window.applySplitToPair = function(rawSrc, beforeImgEl, afterImgEl) {
+    const reqToken = rawSrc + "_" + Date.now() + "_" + Math.random();
+    beforeImgEl.dataset.reqToken = reqToken;
+    afterImgEl.dataset.reqToken = reqToken;
+    splitLightroomImage(rawSrc).then((res) => {
+      if (beforeImgEl.dataset.reqToken === reqToken) beforeImgEl.src = res.before;
+      if (afterImgEl.dataset.reqToken === reqToken) afterImgEl.src = res.after;
     });
-  }
-
-  const obs = new MutationObserver(processImages);
-  window.addEventListener("DOMContentLoaded", () => {
-    processImages();
-    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
-  });
+  };
 })();
 </script>
 </body>
