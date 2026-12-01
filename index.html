@@ -549,9 +549,9 @@
 
       <div class="p-4 sm:p-6 bg-linen">
         <div id="lbSlider" class="slider-container aspect-[16/9] max-h-[72vh] mx-auto bg-alabaster cursor-ew-resize">
-          <img id="lbAfterImg" src="" alt="After Edit" class="w-full h-full object-contain object-right" />
+          <img id="lbAfterImg" src="" alt="After Edit" class="w-full h-full object-cover scale-[1.48] object-[83%_52%]" />
           <div id="lbAfterWrap" class="slider-after-wrap" style="clip-path: inset(0 50% 0 0);">
-            <img id="lbBeforeImg" src="" alt="Before Edit" class="w-full h-full object-contain object-left" />
+            <img id="lbBeforeImg" src="" alt="Before Edit" class="w-full h-full object-cover scale-[1.48] object-[17%_52%]" />
           </div>
           <div id="lbHandle" class="slider-handle" style="left: 50%;">
             <div class="slider-knob">↔</div>
@@ -679,7 +679,7 @@
           `;
         } else {
           card.innerHTML = `
-            <div class="slider-container aspect-[4/3] bg-linen cursor-ew-resize" id="cardSlider-${idx}">
+            <div class="slider-container aspect-[4/3] bg-linen cursor-zoom-in" id="cardSlider-${idx}" onmousedown="this.dataset.dragX=event.clientX" onmouseup="if(Math.abs(event.clientX - (this.dataset.dragX||0)) < 6) openLightbox(${idx})">
               <img src="${item.src}" loading="lazy" alt="After" class="w-full h-full object-cover scale-[1.48] object-[83%_52%]" />
               <div class="slider-after-wrap" id="cardWrap-${idx}" style="clip-path: inset(0 50% 0 0);">
                 <img src="${item.src}" loading="lazy" alt="Before" class="w-full h-full object-cover scale-[1.48] object-[17%_52%]" />
