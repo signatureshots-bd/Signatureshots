@@ -821,28 +821,33 @@
           const pctx = probe.getContext("2d", { willReadFrequently: true });
           pctx.drawImage(img, 0, 0);
 
-          // Sample middle horizontal band to find exact non-grey photo bounds on left half
-          const yStart = Math.floor(h * 0.25), yEnd = Math.floor(h * 0.75);
-          const data = pctx.getImageData(0, yStart, halfW - 4, yEnd - yStart).data;
-          const rowCount = yEnd - yStart;
-          const colW = halfW - 4;
-
-          let minX = 0, maxX = colW - 1;
-          const isGreyCol = (x) => {
-            let greyPixels = 0;
-            for (let y = 0; y < rowCount; y += 4) {
-              const i = (y * colW + x) * 4;
-              const r = data[i], g = data[i+1], b = data[i+2];
-              if (Math.abs(r - g) < 5 && Math.abs(g - b) < 5 && r > 95 && r < 155) greyPixels++;
-            }
-            return greyPixels > (rowCount / 4) * 0.85;
+          // Detect exact Lightroom ash-grey pillarbox on both halves independently
+          const findBounds = (startX, endX) => {
+            const segW = endX - startX;
+            const yStart = Math.floor(h * 0.35), yEnd = Math.floor(h * 0.85);
+            const rowCount = yEnd - yStart;
+            const data = pctx.getImageData(startX, yStart, segW, rowCount).data;
+            const isAshCol = (x) => {
+              let ash = 0, total = 0;
+              for (let y = 0; y < rowCount; y += 3) {
+                const i = (y * segW + x) * 4;
+                const r = data[i], g = data[i+1], b = data[i+2];
+                total++;
+                if (Math.abs(r - g) <= 6 && Math.abs(g - b) <= 6 && r >= 80 && r <= 170) ash++;
+              }
+              return ash / total > 0.80;
+            };
+            let lx = 2, rx = segW - 3;
+            while (lx < segW * 0.45 && isAshCol(lx)) lx++;
+            while (rx > segW * 0.55 && isAshCol(rx)) rx--;
+            return { x: startX + lx, w: Math.max(50, rx - lx) };
           };
 
-          while (minX < colW * 0.45 && isGreyCol(minX)) minX++;
-          while (maxX > colW * 0.55 && isGreyCol(maxX)) maxX--;
-
-          const cropW = Math.max(50, maxX - minX);
-          const rightMinX = Math.floor(w / 2) + (halfW - maxX);
+          const leftBox = findBounds(0, halfW - 3);
+          const rightBox = findBounds(halfW + 3, w);
+          const minX = leftBox.x;
+          const rightMinX = rightBox.x;
+          const cropW = Math.min(leftBox.w, rightBox.w);
 
           const makeHalf = (sx) => {
             const c = document.createElement("canvas");
