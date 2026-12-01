@@ -861,13 +861,14 @@
 
   function processImages() {
     document.querySelectorAll("img").forEach((img) => {
-      const origSrc = img.dataset.origSrc || img.getAttribute("src");
-      if (!origSrc || !origSrc.includes("assets/p") || origSrc.startsWith("data:")) return;
-      img.dataset.origSrc = origSrc;
+      const currentSrc = img.getAttribute("src");
+      if (!currentSrc || !currentSrc.includes("assets/p") || currentSrc.startsWith("data:")) return;
       const isBefore = (img.alt || "").toLowerCase().includes("before");
-      splitLightroomImage(origSrc).then((res) => {
+      splitLightroomImage(currentSrc).then((res) => {
         const target = isBefore ? res.before : res.after;
-        if (img.src !== target) img.src = target;
+        if (img.getAttribute("src") === currentSrc) {
+          img.src = target;
+        }
       });
     });
   }
